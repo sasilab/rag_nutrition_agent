@@ -1,0 +1,35 @@
+# Secrets — must never be committed.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+uv.lock
+# (We DO commit uv.lock at the root if you want repeatable installs.
+#  Each episode prefers self-contained setup — generate locally with `uv sync`.)
+
+# Local data — uploaded PDFs, vector store, Mem0 indices, user preferences.
+# All of this is per-machine and may contain personal data, plain-text BYO
+# API keys, or large binary indexes. NEVER commit.
+data/
+
+# IDE / editor noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
